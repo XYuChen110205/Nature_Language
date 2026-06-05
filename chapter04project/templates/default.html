@@ -1,0 +1,12 @@
+{% extends "base_template.html" %}
+{% block header %}
+    <div>
+    首页 学校概况 学校简介 现任领导 学校标识 学校章程 大学精神 办学数据
+    学校校歌 校园风光 政策文件 招聘邮箱 信息公开
+    </div>
+{% endblock %}
+{% block content %}
+    <p>主要内容</p>
+    <a href="index">index</a> <br>
+    <a href="{%url "myindex" %}">index</a>
+{% endblock %}

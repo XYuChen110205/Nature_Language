@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/css.css' %}">
+</head>
+<body>
+{% include "top.html" %}
+<img src=" {% static 'images/1.jpg' %}" alt="">
+   <h1>{{ name }}</h1>
+   <div>{{ meno }}</div>
+   <div>
+       <ul>
+           <li>{{ languages.0 }}</li>
+           <li>{{ languages.1 }}</li>
+           <li>{{ languages.2 }}</li>
+           <li>{{ languages.3 }}</li>
+       </ul>
+       <ul>
+           {% for language in languages %}
+                <li>{{ language }}</li>
+           {% endfor %}
+       </ul>
+   </div>
+    <div>{{ student.no }} {{ student.name }} {{ student.age }}</div>
+    <div>{{ teacher.name }} {{ teacher.major }}</div>
+    <div>
+        {% for student in students %}
+            {{ student.no }} {{ student.name }} {{ student.age }} <br>
+        {% endfor %}
+
+    </div>
+    <div>
+{#    {% if students is empty %}#}
+{#      学生信息为空#}
+{#    {% endif %}#}
+    {% if students is empty %}
+        学生信息为空
+    {% else %}
+        学生信息不为空
+    {% endif %}
+        <table border="1">
+            <tr><th>序号</th><th>学号</th><th>姓名</th><th>年龄</th></tr>
+            {% if students is empty %}
+                <tr><td colspan="4">学生信息为空</td></tr>
+            {% else %}
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ student.no }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.age }} ,{{ student.age | add:4 }} </td>
+                        </tr>
+                    {% endfor %}
+            {% endif %}
+        </table>
+
+    </div>
+    <div>
+        {{ birthday }}<br>
+        {{ birthday | date:"Y年m月d日"}}
+        {{ languages | join:"-" }}
+    </div>
+</body>
+</html>

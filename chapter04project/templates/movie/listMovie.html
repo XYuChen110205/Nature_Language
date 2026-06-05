@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form method="get">
+{#        {% csrf_token %}#}
+        导演:<input type="text" name="director"> <br/>
+        评分:<input type="number" step="0.1" name="min" >-<input type="number" step="0.1" name="max" ><br>
+        <input type="submit" value="查询">
+    </form>
+    <table border="1">
+        <tr><th>序号</th><th>电影名称</th><th>导演</th>
+            <th>演员信息</th><th>时长</th><th>评分</th><th>操作</th></tr>
+        {% for movie in movies %}
+            <tr>
+                <td>{{ movie.id }}</td>
+                <td>{{ movie.name }}</td>
+                <td>{{ movie.director }}</td>
+                <td>{{ movie.actors }}</td>
+                <td>{{ movie.period }}</td>
+                <td>{{ movie.rates }}</td>
+                <td><a href="updatemovie/{{ movie.id }}">更新</a> <a href="{% url "movie:removiemovie" id=movie.id %}">删除</a></td>
+            </tr>
+        {% endfor %}
+
+
+    </table>
+</body>
+</html>
